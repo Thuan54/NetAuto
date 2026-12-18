@@ -1,0 +1,83 @@
+group:
+  code: "1181"
+  x: 11
+  y: 81
+
+  project: "da3-1181"
+
+routers:
+
+  r1:
+    hostname: "R1-1181"
+    management_ip: "172.20.81.11"
+    loopback: "10.111.81.1/32"
+    router_id: "10.111.81.1"
+
+    interfaces:
+      - name: "eth1"
+        description: "Link to R2 - L12"
+        ip: "10.11.81.1/29"
+        network: "10.11.81.0/29"
+        ospf: true
+
+      - name: "eth2"
+        description: "Link to R3 - L13"
+        ip: "10.11.81.9/29"
+        network: "10.11.81.8/29"
+        ospf: true
+
+      - name: "eth3"
+        description: "LAN1"
+        ip: "10.111.181.1/26"
+        network: "10.111.181.0/26"
+        ospf: true
+
+  r2:
+    hostname: "R2-1181"
+    management_ip: "172.20.81.12"
+    loopback: "10.111.81.2/32"
+    router_id: "10.111.81.2"
+
+    interfaces:
+      - name: "eth1"
+        description: "Link to R1 - L12"
+        ip: "10.11.81.2/29"
+        network: "10.11.81.0/29"
+        ospf: true
+
+      - name: "eth2"
+        description: "Link to R3 - L23"
+        ip: "10.11.81.17/29"
+        network: "10.11.81.16/29"
+        ospf: true
+
+      - name: "eth3"
+        description: "LAN2"
+        ip: "10.111.181.65/26"
+        network: "10.111.181.64/26"
+        ospf: true
+
+  r3:
+    hostname: "R3-1181"
+    management_ip: "172.20.81.13"
+    loopback: "10.111.81.3/32"
+    router_id: "10.111.81.3"
+
+    interfaces:
+      - name: "eth1"
+        description: "Link to R1 - L13"
+        ip: "10.11.81.10/29"
+        network: "10.11.81.8/29"
+        ospf: true
+
+      - name: "eth2"
+        description: "Link to R2 - L23"
+        ip: "10.11.81.18/29"
+        network: "10.11.81.16/29"
+        ospf: true
+
+      - name: "eth3"
+        description: "LAN3 - Web Server"
+        ip: "10.111.181.129/26"
+        network: "10.111.181.128/26"
+        ospf: true

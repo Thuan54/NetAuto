@@ -1,0 +1,44 @@
+!
+! =========================================
+! NETWORK AUTOMATION - GROUP 1181
+! Router: {{ router.hostname }}
+! =========================================
+!
+
+hostname {{ router.hostname }}
+
+!
+! LOOPBACK INTERFACE
+!
+interface lo
+ ip address {{ router.loopback }}
+exit
+
+!
+! PHYSICAL INTERFACES
+!
+{% for interface in router.interfaces %}
+interface {{ interface.name }}
+ description {{ interface.description }}
+ ip address {{ interface.ip }}
+exit
+
+{% endfor %}
+
+!
+! OSPF CONFIGURATION
+!
+router ospf
+ ospf router-id {{ router.router_id }}
+
+{% for interface in router.interfaces %}
+ network {{ interface.network }} area 0
+{% endfor %}
+
+ network {{ router.loopback }} area 0
+
+exit
+
+!
+! END CONFIGURATION
+!
