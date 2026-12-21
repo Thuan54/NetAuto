@@ -18,7 +18,7 @@ def connection(info):
         sys.exit("NET_PASS is empty: set it on the laptop, then run 'docker compose up -d' again")
     return {
         "device_type": "cisco_ios",   # FRR's CLI (vtysh) behaves like Cisco IOS
-        "host": info["host"],
+        "host": info["management_ip"],
         "username": "netadmin",
         "password": password,
     }
