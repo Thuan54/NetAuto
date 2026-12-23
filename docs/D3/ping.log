@@ -1,0 +1,56 @@
+$ docker exec da3-1181-h1-1 ping 10.111.181.74
+20:15:33.75 | PING 10.111.181.74 (10.111.181.74): 56 data bytes
+20:15:33.75 | 64 bytes from 10.111.181.74: seq=0 ttl=62 time=0.355 ms
+20:15:34.75 | 64 bytes from 10.111.181.74: seq=1 ttl=62 time=0.131 ms
+20:15:35.75 | 64 bytes from 10.111.181.74: seq=2 ttl=62 time=0.109 ms
+20:15:36.75 | 64 bytes from 10.111.181.74: seq=3 ttl=62 time=0.114 ms
+20:15:37.75 | 64 bytes from 10.111.181.74: seq=4 ttl=62 time=0.117 ms
+20:15:38.75 | 64 bytes from 10.111.181.74: seq=5 ttl=62 time=0.119 ms
+20:15:39.75 | 64 bytes from 10.111.181.74: seq=6 ttl=62 time=0.113 ms
+20:15:40.75 | 64 bytes from 10.111.181.74: seq=7 ttl=62 time=0.154 ms
+20:15:41.75 | 64 bytes from 10.111.181.74: seq=8 ttl=62 time=0.119 ms
+20:15:42.75 | 64 bytes from 10.111.181.74: seq=9 ttl=62 time=0.112 ms
+20:15:43.75 | 64 bytes from 10.111.181.74: seq=10 ttl=62 time=0.114 ms
+20:15:44.76 | 64 bytes from 10.111.181.74: seq=11 ttl=62 time=0.117 ms
+20:15:45.76 | 64 bytes from 10.111.181.74: seq=12 ttl=62 time=0.113 ms
+20:15:46.76 | 64 bytes from 10.111.181.74: seq=13 ttl=62 time=0.109 ms
+20:15:47.76 | 64 bytes from 10.111.181.74: seq=14 ttl=62 time=0.134 ms
+20:15:48.76 | 64 bytes from 10.111.181.74: seq=15 ttl=62 time=0.152 ms
+20:15:49.76 | 64 bytes from 10.111.181.74: seq=16 ttl=62 time=0.112 ms
+20:15:50.76 | 64 bytes from 10.111.181.74: seq=17 ttl=62 time=0.118 ms
+20:15:51.76 | 64 bytes from 10.111.181.74: seq=18 ttl=62 time=0.118 ms
+20:15:52.76 | 64 bytes from 10.111.181.74: seq=19 ttl=62 time=0.109 ms
+20:15:53.76 | 64 bytes from 10.111.181.74: seq=20 ttl=62 time=0.111 ms
+20:15:54.76 | 64 bytes from 10.111.181.74: seq=21 ttl=62 time=0.131 ms
+20:15:55.76 | 64 bytes from 10.111.181.74: seq=22 ttl=62 time=0.119 ms
+20:15:56.76 | 64 bytes from 10.111.181.74: seq=23 ttl=62 time=0.117 ms
+20:15:57.76 | 64 bytes from 10.111.181.74: seq=24 ttl=62 time=0.117 ms
+20:15:58.76 | 64 bytes from 10.111.181.74: seq=25 ttl=62 time=0.116 ms
+20:15:59.76 | 64 bytes from 10.111.181.74: seq=26 ttl=62 time=0.134 ms
+20:16:00.76 | 64 bytes from 10.111.181.74: seq=27 ttl=62 time=0.108 ms
+20:16:01.76 | 64 bytes from 10.111.181.74: seq=28 ttl=62 time=0.124 ms
+20:16:02.76 | 64 bytes from 10.111.181.74: seq=29 ttl=62 time=0.157 ms
+20:16:03.76 | 64 bytes from 10.111.181.74: seq=30 ttl=62 time=0.178 ms
+20:16:04.76 | 64 bytes from 10.111.181.74: seq=31 ttl=62 time=0.116 ms
+20:16:05.76 | 64 bytes from 10.111.181.74: seq=32 ttl=62 time=0.113 ms
+20:16:06.76 | 64 bytes from 10.111.181.74: seq=33 ttl=62 time=0.152 ms
+20:16:07.76 | 64 bytes from 10.111.181.74: seq=34 ttl=62 time=0.109 ms
+20:16:08.76 | 64 bytes from 10.111.181.74: seq=35 ttl=62 time=0.123 ms
+20:16:09.76 | 64 bytes from 10.111.181.74: seq=36 ttl=62 time=0.111 ms
+20:16:10.76 | 64 bytes from 10.111.181.74: seq=37 ttl=62 time=0.121 ms
+20:16:11.76 | 64 bytes from 10.111.181.74: seq=38 ttl=62 time=0.126 ms
+20:16:12.76 | 64 bytes from 10.111.181.74: seq=39 ttl=62 time=0.185 ms
+20:16:58.77 | 64 bytes from 10.111.181.74: seq=85 ttl=62 time=0.189 ms
+20:16:59.77 | 64 bytes from 10.111.181.74: seq=86 ttl=62 time=0.151 ms
+20:17:00.77 | 64 bytes from 10.111.181.74: seq=87 ttl=62 time=0.117 ms
+20:17:01.77 | 64 bytes from 10.111.181.74: seq=88 ttl=62 time=0.115 ms
+20:17:02.77 | 64 bytes from 10.111.181.74: seq=89 ttl=62 time=0.161 ms
+20:17:03.77 | 64 bytes from 10.111.181.74: seq=90 ttl=62 time=0.140 ms
+20:17:04.77 | 64 bytes from 10.111.181.74: seq=91 ttl=62 time=0.121 ms
+20:17:05.77 | 64 bytes from 10.111.181.74: seq=92 ttl=62 time=0.123 ms
+20:17:06.77 | 64 bytes from 10.111.181.74: seq=93 ttl=62 time=0.117 ms
+20:17:07.77 | 64 bytes from 10.111.181.74: seq=94 ttl=62 time=0.248 ms
+20:17:08.72 | 
+20:17:08.72 | --- 10.111.181.74 ping statistics ---
+20:17:08.72 | 95 packets transmitted, 50 packets received, 47% packet loss
+20:17:08.72 | round-trip min/avg/max = 0.108/0.133/0.355 ms

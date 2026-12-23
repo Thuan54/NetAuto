@@ -1,0 +1,32 @@
+attempt 1: 15 check(s) failed, retrying in 5s ...
+attempt 2: 15 check(s) failed, retrying in 5s ...
+attempt 3: 15 check(s) failed, retrying in 5s ...
+attempt 4: 15 check(s) failed, retrying in 5s ...
+attempt 5: 15 check(s) failed, retrying in 5s ...
+attempt 6: 15 check(s) failed, retrying in 5s ...
+attempt 7: 15 check(s) failed, retrying in 5s ...
+attempt 8: 10 check(s) failed, retrying in 5s ...
+--- attempt 9 ---
+[PASS] r1: hostname R1-1181 (expected R1-1181)
+[PASS] r1: OSPF Full neighbors ['10.111.81.2', '10.111.81.3'] (expected ['10.111.81.2', '10.111.81.3'])
+[PASS] r1: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r1: OSPF route to LAN r2 10.111.181.64/26
+[PASS] r1: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r1: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r2: hostname R2-1181 (expected R2-1181)
+[PASS] r2: OSPF Full neighbors ['10.111.81.1', '10.111.81.3'] (expected ['10.111.81.1', '10.111.81.3'])
+[PASS] r2: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r2: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r2: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r2: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r3: hostname R3-1181 (expected R3-1181)
+[PASS] r3: OSPF Full neighbors ['10.111.81.1', '10.111.81.2'] (expected ['10.111.81.1', '10.111.81.2'])
+[PASS] r3: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r3: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r3: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r3: OSPF route to LAN r2 10.111.181.64/26
+RESULT: PASS
+[PASS] r1: save config
+[PASS] r2: save config
+[PASS] r3: save config
+verify exit 0

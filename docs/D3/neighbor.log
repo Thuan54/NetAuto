@@ -1,0 +1,103 @@
+Lap lai: docker exec da3-1181-r1-1 (va r3-1) vtysh -c "show ip ospf neighbor"
+R2 = 10.111.81.2   (State, Dead Time con lai)
+
+20:15:33.64 | R1 thay R2: Full/DR       dead 39.109s  | 20:15:33.80 R3 thay R2: Full/Backup   dead 38.976s 
+20:15:34.64 | R1 thay R2: Full/DR       dead 38.136s  | 20:15:34.77 R3 thay R2: Full/Backup   dead 38.019s 
+20:15:35.64 | R1 thay R2: Full/DR       dead 37.138s  | 20:15:35.77 R3 thay R2: Full/Backup   dead 37.019s 
+20:15:36.64 | R1 thay R2: Full/DR       dead 36.135s  | 20:15:36.77 R3 thay R2: Full/Backup   dead 36.015s 
+20:15:37.64 | R1 thay R2: Full/DR       dead 35.134s  | 20:15:37.77 R3 thay R2: Full/Backup   dead 34.998s 
+20:15:38.64 | R1 thay R2: Full/DR       dead 34.138s  | 20:15:38.77 R3 thay R2: Full/Backup   dead 34.018s 
+20:15:39.64 | R1 thay R2: Full/DR       dead 33.128s  | 20:15:39.78 R3 thay R2: Full/Backup   dead 33.012s 
+20:15:40.64 | R1 thay R2: Full/DR       dead 32.133s  | 20:15:40.77 R3 thay R2: Full/Backup   dead 32.017s 
+20:15:41.64 | R1 thay R2: Full/DR       dead 31.134s  | 20:15:41.77 R3 thay R2: Full/Backup   dead 31.012s 
+20:15:42.64 | R1 thay R2: Full/DR       dead 30.133s  | 20:15:42.77 R3 thay R2: Full/Backup   dead 30.017s 
+20:15:43.64 | R1 thay R2: Full/DR       dead 29.132s  | 20:15:43.77 R3 thay R2: Full/Backup   dead 29.007s 
+20:15:44.65 | R1 thay R2: Full/DR       dead 28.133s  | 20:15:44.77 R3 thay R2: Full/Backup   dead 28.016s 
+20:15:45.65 | R1 thay R2: Full/DR       dead 27.126s  | 20:15:45.78 R3 thay R2: Full/Backup   dead 27.011s 
+20:15:46.65 | R1 thay R2: Full/DR       dead 26.131s  | 20:15:46.79 R3 thay R2: Full/Backup   dead 26.005s 
+20:15:47.65 | R1 thay R2: Full/DR       dead 25.130s  | 20:15:47.77 R3 thay R2: Full/Backup   dead 25.009s 
+20:15:48.65 | R1 thay R2: Full/DR       dead 24.127s  | 20:15:48.78 R3 thay R2: Full/Backup   dead 24.008s 
+20:15:49.65 | R1 thay R2: Full/DR       dead 23.127s  | 20:15:49.78 R3 thay R2: Full/Backup   dead 23.004s 
+20:15:50.65 | R1 thay R2: Full/DR       dead 22.129s  | 20:15:50.78 R3 thay R2: Full/Backup   dead 22.013s 
+20:15:51.65 | R1 thay R2: Full/DR       dead 21.129s  | 20:15:51.77 R3 thay R2: Full/Backup   dead 21.013s 
+20:15:52.65 | R1 thay R2: Full/DR       dead 20.132s  | 20:15:52.77 R3 thay R2: Full/Backup   dead 20.017s 
+20:15:53.65 | R1 thay R2: Full/DR       dead 19.130s  | 20:15:53.77 R3 thay R2: Full/Backup   dead 19.015s 
+20:15:54.65 | R1 thay R2: Full/DR       dead 18.127s  | 20:15:54.78 R3 thay R2: Full/Backup   dead 18.009s 
+20:15:55.65 | R1 thay R2: Full/DR       dead 17.129s  | 20:15:55.77 R3 thay R2: Full/Backup   dead 17.016s 
+20:15:56.65 | R1 thay R2: Full/DR       dead 16.127s  | 20:15:56.78 R3 thay R2: Full/Backup   dead 16.011s 
+20:15:57.65 | R1 thay R2: Full/DR       dead 15.128s  | 20:15:57.78 R3 thay R2: Full/Backup   dead 15.012s 
+20:15:58.65 | R1 thay R2: Full/DR       dead 14.127s  | 20:15:58.78 R3 thay R2: Full/Backup   dead 14.007s 
+20:15:59.65 | R1 thay R2: Full/DR       dead 13.127s  | 20:15:59.78 R3 thay R2: Full/Backup   dead 13.008s 
+20:16:00.65 | R1 thay R2: Full/DR       dead 12.131s  | 20:16:00.78 R3 thay R2: Full/Backup   dead 12.008s 
+20:16:01.65 | R1 thay R2: Full/DR       dead 11.124s  | 20:16:01.79 R3 thay R2: Full/Backup   dead 11.001s 
+20:16:02.65 | R1 thay R2: Full/DR       dead 10.127s  | 20:16:02.79 R3 thay R2: Full/Backup   dead 9.996s  
+20:16:03.65 | R1 thay R2: Full/DR       dead 9.124s   | 20:16:03.78 R3 thay R2: Full/Backup   dead 9.008s  
+20:16:04.65 | R1 thay R2: Full/DR       dead 8.122s   | 20:16:04.78 R3 thay R2: Full/Backup   dead 8.006s  
+20:16:05.66 | R1 thay R2: Full/DR       dead 7.121s   | 20:16:05.78 R3 thay R2: Full/Backup   dead 6.997s  
+20:16:06.66 | R1 thay R2: Full/DR       dead 6.126s   | 20:16:06.78 R3 thay R2: Full/Backup   dead 6.015s  
+20:16:07.66 | R1 thay R2: Full/DR       dead 5.125s   | 20:16:07.78 R3 thay R2: Full/Backup   dead 5.008s  
+20:16:08.66 | R1 thay R2: Full/DR       dead 4.127s   | 20:16:08.78 R3 thay R2: Full/Backup   dead 4.014s  
+20:16:09.66 | R1 thay R2: Full/DR       dead 3.121s   | 20:16:09.78 R3 thay R2: Full/Backup   dead 3.003s  
+20:16:10.66 | R1 thay R2: Full/DR       dead 2.122s   | 20:16:10.78 R3 thay R2: Full/Backup   dead 2.008s  
+20:16:11.66 | R1 thay R2: Full/DR       dead 1.126s   | 20:16:11.78 R3 thay R2: Full/Backup   dead 1.011s  
+20:16:12.66 | R1 thay R2: Full/DR       dead 0.124s   | 20:16:12.78 R3 thay R2: Full/Backup   dead 0.011s  
+20:16:13.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:13.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:14.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:14.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:15.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:15.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:16.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:16.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:17.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:17.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:18.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:18.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:19.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:19.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:20.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:20.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:21.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:21.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:22.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:22.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:23.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:23.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:24.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:24.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:25.66 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:25.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:26.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:26.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:27.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:27.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:28.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:28.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:29.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:29.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:30.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:30.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:31.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:31.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:32.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:32.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:33.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:33.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:34.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:34.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:35.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:35.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:36.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:36.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:37.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:37.79 R3 thay R2: *** KHONG CON R2 ***       
+20:16:38.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:38.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:39.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:39.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:40.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:40.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:41.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:41.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:42.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:42.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:43.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:43.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:44.67 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:44.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:45.68 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:45.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:46.68 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:46.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:47.68 | R1 thay R2: *** KHONG CON R2 ***        | 20:16:47.80 R3 thay R2: *** KHONG CON R2 ***       
+20:16:48.68 | R1 thay R2: Full/DR       dead 39.654s  | 20:16:48.80 R3 thay R2: Full/DROther  dead 39.527s 
+20:16:49.68 | R1 thay R2: Full/DR       dead 38.647s  | 20:16:49.81 R3 thay R2: Full/DROther  dead 38.516s 
+20:16:50.68 | R1 thay R2: Full/DR       dead 37.647s  | 20:16:50.81 R3 thay R2: Full/DROther  dead 37.517s 
+20:16:51.68 | R1 thay R2: Full/DR       dead 36.646s  | 20:16:51.82 R3 thay R2: Full/DROther  dead 36.513s 
+20:16:52.68 | R1 thay R2: Full/DR       dead 35.645s  | 20:16:52.82 R3 thay R2: Full/DROther  dead 35.510s 
+20:16:53.68 | R1 thay R2: Full/DR       dead 34.650s  | 20:16:53.80 R3 thay R2: Full/DROther  dead 34.524s 
+20:16:54.68 | R1 thay R2: Full/DR       dead 33.646s  | 20:16:54.81 R3 thay R2: Full/DROther  dead 33.519s 
+20:16:55.68 | R1 thay R2: Full/DR       dead 32.651s  | 20:16:55.80 R3 thay R2: Full/DROther  dead 32.525s 
+20:16:56.68 | R1 thay R2: Full/DR       dead 31.650s  | 20:16:56.80 R3 thay R2: Full/DROther  dead 31.524s 
+20:16:57.68 | R1 thay R2: Full/DR       dead 30.649s  | 20:16:57.80 R3 thay R2: Full/DROther  dead 30.528s 
+20:16:58.68 | R1 thay R2: Full/DR       dead 39.647s  | 20:16:58.81 R3 thay R2: Full/Backup   dead 39.518s 
+20:16:59.68 | R1 thay R2: Full/DR       dead 38.650s  | 20:16:59.80 R3 thay R2: Full/Backup   dead 38.527s 
+20:17:00.68 | R1 thay R2: Full/DR       dead 37.644s  | 20:17:00.81 R3 thay R2: Full/Backup   dead 37.523s 
+20:17:01.68 | R1 thay R2: Full/DR       dead 36.643s  | 20:17:01.81 R3 thay R2: Full/Backup   dead 36.519s 
+20:17:02.68 | R1 thay R2: Full/DR       dead 35.648s  | 20:17:02.81 R3 thay R2: Full/Backup   dead 35.522s 
+20:17:03.69 | R1 thay R2: Full/DR       dead 34.646s  | 20:17:03.81 R3 thay R2: Full/Backup   dead 34.521s 
+20:17:04.69 | R1 thay R2: Full/DR       dead 33.643s  | 20:17:04.81 R3 thay R2: Full/Backup   dead 33.521s 
+20:17:05.69 | R1 thay R2: Full/DR       dead 32.641s  | 20:17:05.81 R3 thay R2: Full/Backup   dead 32.519s 
+20:17:06.69 | R1 thay R2: Full/DR       dead 31.641s  | 20:17:06.82 R3 thay R2: Full/Backup   dead 31.516s 
+20:17:07.69 | R1 thay R2: Full/DR       dead 30.643s  | 20:17:07.82 R3 thay R2: Full/Backup   dead 30.505s 
+20:17:08.69 | R1 thay R2: Full/DR       dead 39.630s  | 20:17:08.83 R3 thay R2: Full/Backup   dead 39.495s 
+20:17:09.69 | R1 thay R2: Full/DR       dead 38.637s  | 20:17:09.82 R3 thay R2: Full/Backup   dead 38.508s 
+20:17:10.69 | R1 thay R2: Full/DR       dead 37.636s  | 20:17:10.82 R3 thay R2: Full/Backup   dead 37.508s 
+20:17:11.69 | R1 thay R2: Full/DR       dead 36.641s  | 20:17:11.81 R3 thay R2: Full/Backup   dead 36.519s 
+20:17:12.69 | R1 thay R2: Full/DR       dead 35.636s  | 20:17:12.82 R3 thay R2: Full/Backup   dead 35.507s 

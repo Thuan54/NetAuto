@@ -1,0 +1,125 @@
+
+### 1. TRUOC SU CO
+[20:15:33.69] $ date +%T
+20:15:33
+
+[20:15:33.84] $ docker exec da3-1181-r1-1 vtysh -c "show ip ospf neighbor"
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.111.81.2       1 Full/DR         36m50s            39.065s 10.11.81.2      eth0:10.11.81.1                      0     0     0
+10.111.81.3       1 Full/DR         36m50s            39.798s 10.11.81.10     eth1:10.11.81.9                      0     0     0
+
+[20:15:33.99] $ docker exec da3-1181-r1-1 vtysh -c "show ip route 10.111.181.64/26"
+Routing entry for 10.111.181.64/26
+  Known via "ospf", distance 110, metric 20, best
+  Last update 00:36:45 ago
+  * 10.11.81.2, via eth0, weight 1
+
+[20:15:34.09] $ docker exec da3-1181-h1-1 traceroute -n -w 1 -q 1 -m 5 10.111.181.74
+traceroute to 10.111.181.74 (10.111.181.74), 5 hops max, 46 byte packets
+ 1  10.111.181.1  0.006 ms
+ 2  10.11.81.2  0.004 ms
+ 3  10.111.181.74  0.005 ms
+
+
+### 2. PAUSE R2
+[20:15:37.82] $ date +%T
+20:15:37
+
+[20:15:37.92] $ docker pause da3-1181-r2-1
+da3-1181-r2-1
+
+[20:15:40.99] $ docker ps --filter name=da3-1181-r2-1 --format "{{.Names}}  {{.Status}}"
+da3-1181-r2-1  Up 37 minutes (Paused)
+
+[20:15:41.09] $ docker exec da3-1181-h1-1 traceroute -n -w 1 -q 1 -m 5 10.111.181.74
+traceroute to 10.111.181.74 (10.111.181.74), 5 hops max, 46 byte packets
+ 1  10.111.181.1  0.006 ms
+ 2  10.11.81.2  0.004 ms
+ 3  10.111.181.74  0.004 ms
+
+[20:15:41.21] $ docker exec da3-1181-r1-1 vtysh -c "show ip ospf neighbor"
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.111.81.2       1 Full/DR         36m58s            31.691s 10.11.81.2      eth0:10.11.81.1                      0     0     0
+10.111.81.3       1 Full/DR         36m57s            32.424s 10.11.81.10     eth1:10.11.81.9                      0     0     0
+
+
+### cho R1 phat hien va ping mat ...
+
+### 3. R1 DA PHAT HIEN, PING DANG MAT
+[20:16:33.03] $ date +%T
+20:16:33
+
+[20:16:33.10] $ docker ps --filter name=da3-1181-r2-1 --format "{{.Names}}  {{.Status}}"
+da3-1181-r2-1  Up 38 minutes (Paused)
+
+[20:16:33.22] $ docker exec da3-1181-r1-1 vtysh -c "show ip ospf neighbor"
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.111.81.3       1 Full/DR         37m49s            30.417s 10.11.81.10     eth1:10.11.81.9                      0     0     0
+
+[20:16:33.35] $ docker exec da3-1181-r1-1 vtysh -c "show ip route 10.111.181.64/26"
+% Network not in table
+
+[20:16:36.45] $ docker exec da3-1181-h1-1 ping -c 3 -W 1 10.111.181.74
+PING 10.111.181.74 (10.111.181.74): 56 data bytes
+
+--- 10.111.181.74 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss
+
+
+### 4. UNPAUSE R2
+[20:16:38.39] $ date +%T
+20:16:38
+
+[20:16:38.46] $ docker unpause da3-1181-r2-1
+da3-1181-r2-1
+
+[20:17:06.97] $ date +%T
+20:17:06
+
+[20:17:07.03] $ docker ps --filter name=da3-1181-r2-1 --format "{{.Names}}  {{.Status}}"
+da3-1181-r2-1  Up 39 minutes
+
+[20:17:07.15] $ docker exec da3-1181-r1-1 vtysh -c "show ip ospf neighbor"
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.111.81.2       1 Full/DR         18.691s           31.307s 10.11.81.2      eth0:10.11.81.1                      0     0     0
+10.111.81.3       1 Full/DR         38m23s            36.491s 10.11.81.10     eth1:10.11.81.9                      0     0     0
+
+[20:17:07.27] $ docker exec da3-1181-r1-1 vtysh -c "show ip route 10.111.181.64/26"
+Routing entry for 10.111.181.64/26
+  Known via "ospf", distance 110, metric 20, best
+  Last update 00:00:09 ago
+  * 10.11.81.2, via eth0, weight 1
+
+[20:17:07.37] $ docker exec da3-1181-h1-1 traceroute -n -w 1 -q 1 -m 5 10.111.181.74
+traceroute to 10.111.181.74 (10.111.181.74), 5 hops max, 46 byte packets
+ 1  10.111.181.1  0.008 ms
+ 2  10.11.81.2  0.005 ms
+ 3  10.111.181.74  0.005 ms
+
+
+### 5. VERIFY SAU THU NGHIEM
+[20:17:10.41] $ date +%T
+20:17:10
+
+[20:17:12.62] $ docker exec da3-1181-netauto-1 python verify.py --interval 5 --timeout 60
+--- attempt 1 ---
+[PASS] r1: hostname R1-1181 (expected R1-1181)
+[PASS] r1: OSPF Full neighbors ['10.111.81.2', '10.111.81.3'] (expected ['10.111.81.2', '10.111.81.3'])
+[PASS] r1: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r1: OSPF route to LAN r2 10.111.181.64/26
+[PASS] r1: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r1: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r2: hostname R2-1181 (expected R2-1181)
+[PASS] r2: OSPF Full neighbors ['10.111.81.1', '10.111.81.3'] (expected ['10.111.81.1', '10.111.81.3'])
+[PASS] r2: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r2: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r2: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r2: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r3: hostname R3-1181 (expected R3-1181)
+[PASS] r3: OSPF Full neighbors ['10.111.81.1', '10.111.81.2'] (expected ['10.111.81.1', '10.111.81.2'])
+[PASS] r3: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r3: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r3: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r3: OSPF route to LAN r2 10.111.181.64/26
+RESULT: PASS
+

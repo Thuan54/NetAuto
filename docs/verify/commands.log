@@ -1,0 +1,68 @@
+
+### 1. MANG BINH THUONG, CO --save
+[20:19:35.83] $ date +%T
+20:19:35
+
+[20:19:38.73] $ docker exec da3-1181-netauto-1 sh -c "python verify.py --save; echo exit code = $?"
+--- attempt 1 ---
+[PASS] r1: hostname R1-1181 (expected R1-1181)
+[PASS] r1: OSPF Full neighbors ['10.111.81.2', '10.111.81.3'] (expected ['10.111.81.2', '10.111.81.3'])
+[PASS] r1: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r1: OSPF route to LAN r2 10.111.181.64/26
+[PASS] r1: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r1: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r2: hostname R2-1181 (expected R2-1181)
+[PASS] r2: OSPF Full neighbors ['10.111.81.1', '10.111.81.3'] (expected ['10.111.81.1', '10.111.81.3'])
+[PASS] r2: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r2: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r2: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r2: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r3: hostname R3-1181 (expected R3-1181)
+[PASS] r3: OSPF Full neighbors ['10.111.81.1', '10.111.81.2'] (expected ['10.111.81.1', '10.111.81.2'])
+[PASS] r3: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r3: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r3: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r3: OSPF route to LAN r2 10.111.181.64/26
+RESULT: PASS
+[PASS] r1: save config
+[PASS] r2: save config
+[PASS] r3: save config
+exit code = 0
+
+
+### 2. CO Y SAI: LAN CUA r3
+[20:19:39.46] $ date +%T
+20:19:39
+
+[20:19:39.58] $ docker exec da3-1181-netauto-1 sh -c "sed s#10.111.181.128/26#10.111.182.128/26# inventory.yaml > /tmp/sai.yaml; diff inventory.yaml /tmp/sai.yaml"
+82c82
+<         network: "10.111.181.128/26"
+---
+>         network: "10.111.182.128/26"
+
+[20:19:47.54] $ docker exec da3-1181-netauto-1 sh -c "python verify.py --save --inventory /tmp/sai.yaml --timeout 10 --interval 5; echo exit code = $?"
+attempt 1: 2 check(s) failed, retrying in 5s ...
+--- attempt 2 ---
+[PASS] r1: hostname R1-1181 (expected R1-1181)
+[PASS] r1: OSPF Full neighbors ['10.111.81.2', '10.111.81.3'] (expected ['10.111.81.2', '10.111.81.3'])
+[PASS] r1: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r1: OSPF route to LAN r2 10.111.181.64/26
+[PASS] r1: OSPF route to loopback r3 10.111.81.3/32
+[FAIL] r1: OSPF route to LAN r3 10.111.182.128/26 not found
+[PASS] r2: hostname R2-1181 (expected R2-1181)
+[PASS] r2: OSPF Full neighbors ['10.111.81.1', '10.111.81.3'] (expected ['10.111.81.1', '10.111.81.3'])
+[PASS] r2: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r2: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r2: OSPF route to loopback r3 10.111.81.3/32
+[FAIL] r2: OSPF route to LAN r3 10.111.182.128/26 not found
+[PASS] r3: hostname R3-1181 (expected R3-1181)
+[PASS] r3: OSPF Full neighbors ['10.111.81.1', '10.111.81.2'] (expected ['10.111.81.1', '10.111.81.2'])
+[PASS] r3: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r3: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r3: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r3: OSPF route to LAN r2 10.111.181.64/26
+RESULT: FAIL
+--save skipped: RESULT is FAIL, config not saved
+exit code = 1
+
+
