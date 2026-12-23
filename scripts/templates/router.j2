@@ -14,16 +14,9 @@ interface lo
  ip address {{ router.loopback }}
 exit
 
-!
-! PHYSICAL INTERFACES
-!
-{% for interface in router.interfaces %}
-interface {{ interface.name }}
- description {{ interface.description }}
- ip address {{ interface.ip }}
-exit
-
-{% endfor %}
+{# Link and LAN addresses are assigned by Docker (ipv4_address in compose.yaml).
+   Do not set them here: Docker may number ethN differently each time a router
+   is created. OSPF picks its interfaces by network address below. #}
 
 !
 ! OSPF CONFIGURATION
