@@ -1,0 +1,23 @@
+[09:47:52.705] PING 10.111.181.138 (10.111.181.138): 56 data bytes
+[09:47:52.705] 64 bytes from 10.111.181.138: seq=0 ttl=62 time=0.137 ms
+[09:47:53.705] 64 bytes from 10.111.181.138: seq=1 ttl=62 time=0.335 ms
+[09:47:54.705] 64 bytes from 10.111.181.138: seq=2 ttl=62 time=0.290 ms
+[09:47:55.706] 64 bytes from 10.111.181.138: seq=3 ttl=62 time=0.301 ms
+[09:47:56.706] 64 bytes from 10.111.181.138: seq=4 ttl=62 time=0.294 ms
+[09:47:58.707] 64 bytes from 10.111.181.138: seq=6 ttl=61 time=0.371 ms
+[09:47:59.706] 64 bytes from 10.111.181.138: seq=7 ttl=61 time=0.125 ms
+[09:48:00.707] 64 bytes from 10.111.181.138: seq=8 ttl=61 time=0.344 ms
+[09:48:01.707] 64 bytes from 10.111.181.138: seq=9 ttl=61 time=0.357 ms
+[09:48:02.708] 64 bytes from 10.111.181.138: seq=10 ttl=61 time=0.238 ms
+[09:48:03.708] 64 bytes from 10.111.181.138: seq=11 ttl=61 time=0.161 ms
+[09:48:04.708] 64 bytes from 10.111.181.138: seq=12 ttl=61 time=0.204 ms
+[09:48:05.709] 64 bytes from 10.111.181.138: seq=13 ttl=61 time=0.533 ms
+[09:48:06.709] 64 bytes from 10.111.181.138: seq=14 ttl=61 time=0.110 ms
+[09:48:07.709] 64 bytes from 10.111.181.138: seq=15 ttl=61 time=0.357 ms
+[09:48:08.710] 64 bytes from 10.111.181.138: seq=16 ttl=61 time=0.369 ms
+[09:48:09.710] 64 bytes from 10.111.181.138: seq=17 ttl=61 time=0.411 ms
+[09:48:10.711] 64 bytes from 10.111.181.138: seq=18 ttl=61 time=0.329 ms
+[09:48:11.711] 64 bytes from 10.111.181.138: seq=19 ttl=61 time=0.282 ms
+[09:48:12.711] 64 bytes from 10.111.181.138: seq=20 ttl=61 time=0.374 ms
+[09:48:13.711] 64 bytes from 10.111.181.138: seq=21 ttl=61 time=0.114 ms
+[09:48:14.712] 64 bytes from 10.111.181.138: seq=22 ttl=61 time=0.390 ms

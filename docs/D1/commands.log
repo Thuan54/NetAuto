@@ -1,0 +1,209 @@
+### 1. TRUOC SU CO - Neighbor R1
+$ date +%T
+09:47:52
+$ docker exec da3-1181-r1-1 vtysh -c "show ip ospf neighbor"
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.111.81.2       1 Full/DR         36.506s           33.493s 10.11.81.2      eth0:10.11.81.1                      0     0     0
+10.111.81.3       1 Full/DR         35.719s           34.279s 10.11.81.10     eth1:10.11.81.9                      0     0     0
+
+(exit=0)
+
+### 1. TRUOC SU CO - Route LAN3 tren R1
+$ date +%T
+09:47:52
+$ docker exec da3-1181-r1-1 vtysh -c "show ip route 10.111.181.128/26"
+Routing entry for 10.111.181.128/26
+  Known via "ospf", distance 110, metric 20, best
+  Last update 00:00:31 ago
+  * 10.11.81.10, via eth1, weight 1
+
+(exit=0)
+
+### 1. TRUOC SU CO - Traceroute h1 -> srv3
+$ date +%T
+09:47:52
+$ docker exec da3-1181-h1-1 traceroute -n -w 1 -q 1 -m 5 10.111.181.138
+traceroute to 10.111.181.138 (10.111.181.138), 5 hops max, 46 byte packets
+ 1  10.111.181.1  0.010 ms
+ 2  10.11.81.10  0.007 ms
+ 3  10.111.181.138  0.005 ms
+(exit=0)
+
+### 1. TRUOC SU CO - Web srv3
+$ date +%T
+09:47:52
+$ docker exec da3-1181-h1-1 wget -qO- http://10.111.181.138
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Do an 3 - CSC11004</title>
+</head>
+<body>
+    <h1>DO AN 3 - CSC11004</h1>
+
+    <h2>Nhom 1181</h2>
+
+    <p>Mon hoc: Mang may tinh nang cao</p>
+    <p>Chu de: Tu dong hoa mang tren nen container</p>
+
+    <h3>Thanh vien nhom</h3>
+    <ul>
+        <li>24120459</li>
+        <li>24120251</li>
+        <li>24120471</li>
+    </ul>
+
+    <p>Web server: srv3</p>
+    <p>Router: R3-1181</p>
+</body>
+</html>
+(exit=0)
+
+### 2. GAY SU CO - Ngat L13 khoi R1
+$ date +%T
+09:47:57
+$ docker network disconnect da3-1181_l13 da3-1181-r1-1
+(exit=0)
+
+### 3. TRONG SU CO - Neighbor R1
+$ date +%T
+09:48:12
+$ docker exec da3-1181-r1-1 vtysh -c "show ip ospf neighbor"
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.111.81.2       1 Full/DR         56.972s           33.027s 10.11.81.2      eth0:10.11.81.1                      0     0     0
+
+(exit=0)
+
+### 3. TRONG SU CO - Route LAN3 tren R1
+$ date +%T
+09:48:12
+$ docker exec da3-1181-r1-1 vtysh -c "show ip route 10.111.181.128/26"
+Routing entry for 10.111.181.128/26
+  Known via "ospf", distance 110, metric 30, best
+  Last update 00:00:15 ago
+  * 10.11.81.2, via eth0, weight 1
+
+(exit=0)
+
+### 3. TRONG SU CO - Traceroute h1 -> srv3
+$ date +%T
+09:48:12
+$ docker exec da3-1181-h1-1 traceroute -n -w 1 -q 1 -m 5 10.111.181.138
+traceroute to 10.111.181.138 (10.111.181.138), 5 hops max, 46 byte packets
+ 1  10.111.181.1  0.011 ms
+ 2  10.11.81.2  0.007 ms
+ 3  10.11.81.18  0.005 ms
+ 4  10.111.181.138  0.006 ms
+(exit=0)
+
+### 3. TRONG SU CO - Web srv3
+$ date +%T
+09:48:13
+$ docker exec da3-1181-h1-1 wget -qO- http://10.111.181.138
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Do an 3 - CSC11004</title>
+</head>
+<body>
+    <h1>DO AN 3 - CSC11004</h1>
+
+    <h2>Nhom 1181</h2>
+
+    <p>Mon hoc: Mang may tinh nang cao</p>
+    <p>Chu de: Tu dong hoa mang tren nen container</p>
+
+    <h3>Thanh vien nhom</h3>
+    <ul>
+        <li>24120459</li>
+        <li>24120251</li>
+        <li>24120471</li>
+    </ul>
+
+    <p>Web server: srv3</p>
+    <p>Router: R3-1181</p>
+</body>
+</html>
+(exit=0)
+
+### 3. TRONG SU CO - verify.py
+$ date +%T
+09:48:13
+$ docker exec da3-1181-netauto-1 python verify.py --timeout 5 --interval 5
+--- attempt 1 ---
+[PASS] r1: hostname R1-1181 (expected R1-1181)
+[FAIL] r1: OSPF Full neighbors ['10.111.81.2'] (expected ['10.111.81.2', '10.111.81.3']), missing ['10.111.81.3']
+[PASS] r1: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r1: OSPF route to LAN r2 10.111.181.64/26
+[PASS] r1: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r1: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r2: hostname R2-1181 (expected R2-1181)
+[PASS] r2: OSPF Full neighbors ['10.111.81.1', '10.111.81.3'] (expected ['10.111.81.1', '10.111.81.3'])
+[PASS] r2: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r2: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r2: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r2: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r3: hostname R3-1181 (expected R3-1181)
+[PASS] r3: OSPF Full neighbors ['10.111.81.1', '10.111.81.2'] (expected ['10.111.81.1', '10.111.81.2'])
+[PASS] r3: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r3: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r3: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r3: OSPF route to LAN r2 10.111.181.64/26
+RESULT: FAIL
+(exit=1)
+
+### 4. KHOI PHUC - Noi lai L13 vao R1
+$ date +%T
+09:48:16
+$ docker network connect --ip 10.11.81.9 da3-1181_l13 da3-1181-r1-1
+Error response from daemon: failed to add interface vethcf247b1 to sandbox: error setting interface "vethcf247b1" IP to 10.11.81.9/29: cannot program address 10.11.81.9/29 in sandbox interface because it conflicts with existing route {Ifindex: 2 Dst: 10.11.81.8/29 Src: <nil> Gw: 10.11.81.2 Flags: [] Table: 254 Realm: 0}
+(exit=1)
+
+### 4. KHOI PHUC - verify.py
+$ date +%T
+09:48:16
+$ docker exec da3-1181-netauto-1 python verify.py
+attempt 1: 1 check(s) failed, retrying in 10s ...
+attempt 2: 1 check(s) failed, retrying in 10s ...
+attempt 3: 2 check(s) failed, retrying in 10s ...
+attempt 4: 2 check(s) failed, retrying in 10s ...
+attempt 5: 2 check(s) failed, retrying in 10s ...
+attempt 6: 2 check(s) failed, retrying in 10s ...
+attempt 7: 2 check(s) failed, retrying in 10s ...
+attempt 8: 2 check(s) failed, retrying in 10s ...
+--- attempt 9 ---
+[PASS] r1: hostname R1-1181 (expected R1-1181)
+[FAIL] r1: OSPF Full neighbors ['10.111.81.2'] (expected ['10.111.81.2', '10.111.81.3']), missing ['10.111.81.3']
+[PASS] r1: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r1: OSPF route to LAN r2 10.111.181.64/26
+[PASS] r1: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r1: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r2: hostname R2-1181 (expected R2-1181)
+[PASS] r2: OSPF Full neighbors ['10.111.81.1', '10.111.81.3'] (expected ['10.111.81.1', '10.111.81.3'])
+[PASS] r2: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r2: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r2: OSPF route to loopback r3 10.111.81.3/32
+[PASS] r2: OSPF route to LAN r3 10.111.181.128/26
+[PASS] r3: hostname R3-1181 (expected R3-1181)
+[FAIL] r3: OSPF Full neighbors ['10.111.81.2'] (expected ['10.111.81.1', '10.111.81.2']), missing ['10.111.81.1']
+[PASS] r3: OSPF route to loopback r1 10.111.81.1/32
+[PASS] r3: OSPF route to LAN r1 10.111.181.0/26
+[PASS] r3: OSPF route to loopback r2 10.111.81.2/32
+[PASS] r3: OSPF route to LAN r2 10.111.181.64/26
+RESULT: FAIL
+(exit=1)
+
+### 4. KHOI PHUC - Traceroute h1 -> srv3
+$ date +%T
+09:49:44
+$ docker exec da3-1181-h1-1 traceroute -n -w 1 -q 1 -m 5 10.111.181.138
+traceroute to 10.111.181.138 (10.111.181.138), 5 hops max, 46 byte packets
+ 1  10.111.181.1  0.006 ms
+ 2  10.11.81.2  0.004 ms
+ 3  10.11.81.18  0.003 ms
+ 4  10.111.181.138  0.004 ms
+(exit=0)
