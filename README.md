@@ -49,10 +49,6 @@ scripts/
   templates/router.j2
   backups/
 docs/
-report/
-  img/
-  main.tex
-  content/content.tex
 README.md
 ```
 
@@ -186,62 +182,3 @@ docker compose exec h1 ping -c 3 10.111.181.74
 docker compose exec h1 wget -qO- http://10.111.181.138
 docker compose exec h1 traceroute -n 10.111.181.138
 ```
-
-Trang web phải có nội dung “Nhóm 1181”.
-
-## 11. Thử nghiệm D2
-
-Mô phỏng R1 mất cấu hình runtime do recreate:
-
-```bash
-docker exec da3-1181-r1-1 vtysh -c "show running-config"
-date +%T
-docker compose up -d --force-recreate --no-deps r1
-docker exec da3-1181-r1-1 vtysh -c "show running-config"
-
-date +%T
-docker compose exec netauto python deploy.py
-docker compose exec netauto python verify.py --save
-```
-
-Kết quả thực tế nhóm 1181:
-
-- Running-config R1 trước recreate lúc 12:41:32 còn loopback và `router ospf`.
-- Sau recreate lúc 12:41:47, running-config không còn loopback và `router ospf`.
-- Quy trình bắt đầu lúc 12:41:51.
-- `RESULT: PASS` lúc 12:42:14.
-- Thời gian khôi phục bằng tự động hóa: **22,297 giây**.
-
-Các ảnh bằng chứng được sao sang `report/img`:
-
-- `1181_deploy_dry_run.png`
-- `1181_deploy.png`
-- `1181_verify_save.png`
-- `1181_d2_r1_before_recreate.png`
-- `1181_d2_r1_after_recreate.png`
-- `1181_d2_deploy_verify.png`
-
-Log/text tương ứng nằm trong `docs/deploy/` và `docs/D2/`.
-
-## 12. Thư mục báo cáo
-
-Báo cáo LaTeX nằm trong `report/`. Để build khi máy có TeX Live:
-
-```bash
-cd report
-pdflatex main.tex
-```
-
-Phiên môi trường hiện tại chưa có `pdflatex`; ảnh và số liệu thực đã được
-đưa vào report và cần build PDF trên máy có LaTeX.
-
-## 13. Thứ tự nộp
-
-Trước nộp:
-
-1. Chạy `docker compose down`, sau đó làm lại từ mục 6.
-2. Chạy backup, deploy, verify `--save`.
-3. Chạy ba lệnh đầu-cuối.
-4. Xóa `__pycache__`.
-5. Kiểm tra không có mật khẩu trong file.
-6. Nén project theo quy định đề bài.
