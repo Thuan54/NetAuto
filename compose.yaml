@@ -159,6 +159,9 @@ services:
       context: ./netauto
     container_name: da3-1181-netauto-1
     hostname: netauto
+    working_dir: /lab/scripts
+    volumes:
+      - ./scripts:/lab/scripts
     environment:
       NET_PASS: ${NET_PASS:?Please export NET_PASS}
     networks:

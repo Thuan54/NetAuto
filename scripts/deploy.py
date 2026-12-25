@@ -41,7 +41,7 @@ def deploy(router_name, router, config):
     try:
         with ConnectHandler(**connection(router)) as ssh:
             commands = [line for line in config.splitlines() if line.strip()]
-            ssh.send_config_set(commands)
+            output = ssh.send_config_set(commands)
     except (
         NetmikoAuthenticationException,
         NetmikoTimeoutException,
@@ -49,6 +49,16 @@ def deploy(router_name, router, config):
         OSError,
     ) as error:
         raise SystemExit(f"Failed to deploy {router_name}: {error}") from error
+
+    error_lines = [
+        line
+        for line in output.splitlines()
+        if line.lstrip().startswith("%")
+    ]
+    if error_lines:
+        for line in error_lines:
+            print(f"[FAIL] {line}")
+        raise SystemExit(1)
 
     print(f"Deployed {router_name}")
 

@@ -1,344 +1,247 @@
-ĐỒ ÁN 3 – TỰ ĐỘNG HÓA MẠNG TRÊN NỀN CONTAINER
+# Đồ án 3 - Tự động hóa mạng trên nền container
 
-Môn học: CSC11004 – Mạng máy tính nâng cao
+CSC11004 - Nhóm 1181
 
-Mã nhóm: 1181
+## 1. Thông tin nhóm
 
-X: 11
+| Thành viên | MSSV |
+|---|---|
+| Huỳnh Minh Thuận | 24120459 |
+| Huỳnh Bá Thi | 24120251 |
+| Nguyễn Trần Minh Trí | 24120471 |
 
-Y: 81
-1. Thông tin nhóm
-STT	MSSV
-1	24120459
-2	24120251
-3	24120471
-2. Giới thiệu dự án
+- Mã nhóm `K = 1181`
+- `X = 11`, `Y = 81`
+- Project Compose: `da3-1181`
+- Router: `R1-1181`, `R2-1181`, `R3-1181`
 
-Dự án xây dựng mô hình mạng gồm 3 router, 3 máy trạm và 1 máy điều khiển bằng Docker Compose.
+Dự án dựng 7 container (r1, r2, r3, h1, h2, srv3, netauto) và 7 mạng Docker.
+FRRouting chạy OSPF area 0; netauto dùng Python, Netmiko, Jinja2 và PyYAML để
+render, triển khai, kiểm tra và sao lưu cấu hình.
 
-Ba router sử dụng FRRouting (FRR) để định tuyến động bằng giao thức OSPF. Máy netauto sử dụng Python, Netmiko và Jinja2 để tự động cấu hình, kiểm tra và sao lưu hệ thống mạng.
+## 2. Yêu cầu môi trường
 
-Các chức năng chính:
+- Docker Engine 28 trở lên.
+- Docker Compose v2.
+- Quyền chạy Docker trên máy.
+- Không lưu mật khẩu router trong project hoặc Git.
 
-    Xây dựng mô hình mạng bằng Docker Compose.
-    Cấu hình địa chỉ IP và hostname cho các thiết bị.
-    Tự động cấu hình OSPF bằng Python và Jinja2.
-    Kiểm tra trạng thái router và OSPF neighbor.
-    Sao lưu cấu hình router.
-    Kiểm tra kết nối giữa các mạng LAN.
-    Thử nghiệm sự cố và khôi phục hệ thống.
+Kiểm tra:
 
-3. Công nghệ sử dụng
-Công nghệ	Chức năng
-Docker Engine	Chạy các container
-Docker Compose v2	Quản lý mô hình mạng
-FRRouting 8.4.4	Định tuyến OSPF
-Python	Tự động hóa mạng
-Netmiko	Kết nối SSH đến router
-Jinja2	Sinh cấu hình router
-PyYAML	Đọc inventory YAML
-Alpine Linux	Máy trạm h1, h2
-Nginx	Web server srv3
-4. Cấu trúc thư mục
-text
-
-DA3-1181/
-│
-├── compose.yaml
-├── README.md
-│
-├── router/
-│   └── FRRouting source
-│
-├── netauto/
-│   └── Python automation environment
-│
-├── web/
-│   └── index.html
-│
-└── scripts/
-    ├── inventory.yaml
-    ├── deploy.py
-    ├── verify.py
-    ├── backup.py
-    │
-    ├── templates/
-    │   └── router.j2
-    │
-    └── backups/
-
-5. Bảng địa chỉ IP
-5.1. Địa chỉ các mạng Docker
-Mạng	Subnet	Gateway
-mgmt	172.20.81.0/24	172.20.81.254
-l12	10.11.81.0/29	10.11.81.6
-l13	10.11.81.8/29	10.11.81.14
-l23	10.11.81.16/29	10.11.81.22
-lan1	10.111.181.0/26	10.111.181.62
-lan2	10.111.181.64/26	10.111.181.126
-lan3	10.111.181.128/26	10.111.181.190
-5.2. Địa chỉ thiết bị
-Thiết bị	Interface	Địa chỉ IP
-netauto	mgmt	172.20.81.10
-R1	mgmt	172.20.81.11
-R1	l12	10.11.81.1
-R1	l13	10.11.81.9
-R1	lan1	10.111.181.1
-R1	loopback	10.111.81.1/32
-R2	mgmt	172.20.81.12
-R2	l12	10.11.81.2
-R2	l23	10.11.81.17
-R2	lan2	10.111.181.65
-R2	loopback	10.111.81.2/32
-R3	mgmt	172.20.81.13
-R3	l13	10.11.81.10
-R3	l23	10.11.81.18
-R3	lan3	10.111.181.129
-R3	loopback	10.111.81.3/32
-h1	lan1	10.111.181.10
-h2	lan2	10.111.181.74
-srv3	lan3	10.111.181.138
-6. Yêu cầu môi trường
-
-Trước khi triển khai, cần cài đặt:
-
-    Docker Engine phiên bản 28 trở lên.
-    Docker Compose v2.
-    Bộ mã nguồn netauto-lab.
-    Python và các thư viện Netmiko, Jinja2, PyYAML.
-
-Kiểm tra Docker:
-bash
-
+```bash
 docker version
 docker compose version
+```
 
-7. Hướng dẫn triển khai
-Bước 1: Clone hoặc tải source code
+## 3. Cấu trúc thư mục
 
-Mở Terminal tại thư mục chứa dự án.
-Bước 2: Khai báo mật khẩu router
+```text
+compose.yaml
+router/
+netauto/
+web/
+scripts/
+  inventory.yaml
+  deploy.py
+  verify.py
+  backup.py
+  devices.py
+  templates/router.j2
+  backups/
+docs/
+report/
+  img/
+  main.tex
+  content/content.tex
+README.md
+```
 
-Trên macOS/Linux:
-bash
+## 4. Bảng địa chỉ nhóm 1181
 
-export NET_PASS='your_router_password'
+| Mạng | Subnet | Địa chỉ quan trọng |
+|---|---|---|
+| mgmt | 172.20.81.0/24 | netauto .10; R1 .11; R2 .12; R3 .13 |
+| l12 | 10.11.81.0/29 | R1 .1; R2 .2; gateway .6 |
+| l13 | 10.11.81.8/29 | R1 .9; R3 .10; gateway .14 |
+| l23 | 10.11.81.16/29 | R2 .17; R3 .18; gateway .22 |
+| lan1 | 10.111.181.0/26 | R1 .1; h1 .10; gateway .62 |
+| lan2 | 10.111.181.64/26 | R2 .65; h2 .74; gateway .126 |
+| lan3 | 10.111.181.128/26 | R3 .129; srv3 .138; gateway .190 |
 
-Thay your_router_password bằng mật khẩu sử dụng trong bộ lab.
+Loopback:
 
-Không lưu mật khẩu trực tiếp vào source code hoặc Git repository.
-Bước 3: Build Docker images
-bash
+- R1: `10.111.81.1/32`, router ID `10.111.81.1`
+- R2: `10.111.81.2/32`, router ID `10.111.81.2`
+- R3: `10.111.81.3/32`, router ID `10.111.81.3`
 
-docker compose build
+## 5. Xử lý xung đột subnet Docker
 
-Bước 4: Khởi động mô hình mạng
-bash
+Nếu Docker báo `Pool overlaps with other one on this address space`, kiểm tra:
 
-docker compose up -d
-
-Bước 5: Kiểm tra container
-bash
-
-docker compose ps
-
-Yêu cầu có đủ 7 service:
-
-    r1
-    r2
-    r3
-    h1
-    h2
-    srv3
-    netauto
-
-Bước 6: Kiểm tra mạng Docker
-bash
-
+```bash
 docker network ls
+docker network inspect <network-name>
+```
 
-Kiểm tra đủ 7 mạng:
-text
+Subnet bắt buộc của project là `172.20.81.0/24`. Không xóa mạng của project
+khác hoặc mạng đang được container sử dụng chỉ để làm project này chạy.
+Chỉ xử lý mạng riêng, chưa gắn container và thực sự gây xung đột, sau khi đã
+xác nhận chủ sở hữu. Thông thường cần loại bỏ mạng chưa sử dụng có subnet
+chứa `172.20.81.0/24` trước khi `docker compose up -d`.
 
-da3-1181_mgmt
-da3-1181_l12
-da3-1181_l13
-da3-1181_l23
-da3-1181_lan1
-da3-1181_lan2
-da3-1181_lan3
+## 6. Dựng mô hình từ đầu
 
-Bước 7: Kiểm tra định tuyến
+Từ thư mục project:
 
-Kiểm tra default route của h1:
-bash
-
-docker compose exec h1 ip route
-
-Kiểm tra default route của h2:
-bash
-
-docker compose exec h2 ip route
-
-Kiểm tra default route của srv3:
-bash
-
-docker compose exec srv3 ip route
-
-Kiểm tra routing table của router:
-bash
-
-docker compose exec r1 ip route
-docker compose exec r2 ip route
-docker compose exec r3 ip route
-
-Router không được có default route do Docker tạo.
-8. Tự động cấu hình mạng
-Bước 1: Kiểm tra inventory
-
-File:
-text
-
-scripts/inventory.yaml
-
-File này chứa hostname, management IP, loopback, Router ID và các interface của từng router.
-Bước 2: Kiểm tra template
-
-File:
-text
-
-scripts/templates/router.j2
-
-Template sử dụng Jinja2 để sinh cấu hình FRRouting dựa trên dữ liệu inventory.
-Bước 3: Sao lưu cấu hình trước khi thay đổi
-bash
-
-python3 scripts/backup.py
-
-Cấu hình được lưu trong:
-text
-
-scripts/backups/
-
-Bước 4: Xem trước cấu hình
-bash
-
-python3 scripts/deploy.py --dry-run
-
-Lệnh này chỉ hiển thị cấu hình được sinh ra, không triển khai lên router.
-Bước 5: Triển khai cấu hình
-bash
-
-python3 scripts/deploy.py
-
-Script kết nối SSH đến R1, R2, R3 và triển khai cấu hình OSPF.
-
-Cấu hình được áp dụng nhưng chưa lưu vào startup-config.
-Bước 6: Kiểm tra cấu hình
-bash
-
-python3 scripts/verify.py
-
-Nếu tất cả điều kiện đạt yêu cầu, kết quả hiển thị:
-text
-
-RESULT: PASS
-
-Nếu có lỗi, script hiển thị:
-text
-
-RESULT: FAIL
-
-Bước 7: Lưu cấu hình khi PASS
-bash
-
-python3 scripts/verify.py --save
-
-Chỉ khi cả ba router vượt qua các điều kiện kiểm tra, chương trình mới lưu cấu hình.
-9. Kiểm tra kết nối đầu-cuối
-9.1. Ping từ h1 đến h2
-bash
-
-docker compose exec h1 ping -c 3 10.111.181.74
-
-9.2. Truy cập web server srv3
-bash
-
-docker compose exec h1 wget -qO- http://10.111.181.138
-
-Kết quả mong đợi có nội dung:
-text
-
-Nhóm 1181
-
-9.3. Traceroute từ h1 đến srv3
-bash
-
-docker compose exec h1 traceroute -n 10.111.181.138
-
-Dựa vào kết quả traceroute để xác định đường đi của gói tin qua các router.
-10. Thử nghiệm sự cố và khôi phục
-D1 – Đứt link L13
-
-Gây sự cố:
-bash
-
-date +%T
-docker network disconnect da3-1181_l13 da3-1181-r1-1
-
-Theo dõi OSPF neighbor trên R1:
-bash
-
-docker compose exec r1 vtysh -c "show ip ospf neighbor"
-
-Theo dõi kết nối và thực hiện traceroute để xác định đường đi dự phòng.
-D2 – Tái triển khai R1
-
-Gây sự cố:
-bash
-
-date +%T
-docker compose up -d --force-recreate --no-deps r1
-
-Kiểm tra cấu hình trước khi triển khai lại:
-bash
-
-docker compose exec r1 vtysh -c "show running-config"
-
-Khôi phục bằng tự động hóa:
-bash
-
-python3 scripts/deploy.py
-python3 scripts/verify.py --save
-
-D3 – Pause R2
-
-Gây sự cố:
-bash
-
-date +%T
-docker pause da3-1181-r2-1
-
-Theo dõi OSPF neighbor trên R1 và ping từ h1 đến h2.
-
-Khôi phục:
-bash
-
-docker unpause da3-1181-r2-1
-
-Sau đó kiểm tra trạng thái OSPF và kết nối.
-
-Ghi nhận riêng thời gian phát hiện, số gói ping mất và thời gian khôi phục theo yêu cầu đề bài.
-11. Dừng hệ thống
-
-Dừng và xóa container, network của project:
-bash
+```bash
+cd /home/thuan/Downloads/netauto-lab
+export NET_PASS='<mat-khau-router>'
 
 docker compose down
-
-Khởi động lại:
-bash
-
+docker compose build
 docker compose up -d
+docker compose ps
+docker network ls
+```
 
-Lưu ý: Cấu hình FRR nằm trong container nên khi tái tạo router, cấu hình đã triển khai trước đó có thể bị mất. Cần chạy lại quy trình backup, deploy và verify phù hợp.
+Để tránh lưu mật khẩu trong shell history hoặc file, mật khẩu chỉ được truyền
+qua biến môi trường `NET_PASS` trong phiên làm việc. `.env.example` không chứa
+mật khẩu mặc định.
+
+Kiểm tra định tuyến máy trạm và router:
+
+```bash
+docker compose exec h1 ip route
+docker compose exec r1 ip route
+docker compose exec r1 vtysh -c "show running-config"
+```
+
+Router không được còn Docker default route.
+
+## 7. Sao lưu trước khi thay đổi
+
+Container netauto mount thư mục `scripts` vào `/lab/scripts`.
+Chạy script trong netauto:
+
+```bash
+docker compose exec netauto python backup.py
+ls -lh scripts/backups
+```
+
+Nếu chạy từ laptop thay cho trong container, cần export NET_PASS và chạy:
+
+```bash
+export NET_PASS='<mat-khau-router>'
+python3 scripts/backup.py
+```
+
+File backup có dạng `scripts/backups/<hostname>-<YYYYMMDD-HHMMSS>.cfg`.
+
+## 8. Render và deploy
+
+Chỉ xem cấu hình sinh ra:
+
+```bash
+docker compose exec netauto python deploy.py --dry-run
+```
+
+Triển khai thật:
+
+```bash
+docker compose exec netauto python deploy.py
+```
+
+`deploy.py` đọc `scripts/inventory.yaml`, render
+`scripts/templates/router.j2`, SSH tới ba router và gửi cấu hình.
+Chế độ deploy không chạy `write memory`. Nếu Netmiko trả dòng bắt đầu `%`,
+script in `[FAIL]` và trả exit code khác 0.
+
+Chạy lại liên tiếp để kiểm tra tính lặp:
+
+```bash
+docker compose exec netauto python deploy.py
+docker compose exec netauto python deploy.py
+```
+
+## 9. Kiểm tra và lưu
+
+```bash
+docker compose exec netauto python verify.py
+docker compose exec netauto python verify.py --save
+```
+
+`verify.py` kiểm tra hostname, neighbor OSPF Full theo router ID và route OSPF
+tới loopback/LAN. Nó thử lại khi OSPF chưa hội tụ. Kết quả mong đợi:
+
+```text
+RESULT: PASS
+```
+
+Với `--save`, cấu hình chỉ được lưu bằng `write memory` khi tất cả mục PASS.
+
+## 10. Kiểm tra đầu-cuối
+
+```bash
+docker compose exec h1 ping -c 3 10.111.181.74
+docker compose exec h1 wget -qO- http://10.111.181.138
+docker compose exec h1 traceroute -n 10.111.181.138
+```
+
+Trang web phải có nội dung “Nhóm 1181”.
+
+## 11. Thử nghiệm D2
+
+Mô phỏng R1 mất cấu hình runtime do recreate:
+
+```bash
+docker exec da3-1181-r1-1 vtysh -c "show running-config"
+date +%T
+docker compose up -d --force-recreate --no-deps r1
+docker exec da3-1181-r1-1 vtysh -c "show running-config"
+
+date +%T
+docker compose exec netauto python deploy.py
+docker compose exec netauto python verify.py --save
+```
+
+Kết quả thực tế nhóm 1181:
+
+- Running-config R1 trước recreate lúc 12:41:32 còn loopback và `router ospf`.
+- Sau recreate lúc 12:41:47, running-config không còn loopback và `router ospf`.
+- Quy trình bắt đầu lúc 12:41:51.
+- `RESULT: PASS` lúc 12:42:14.
+- Thời gian khôi phục bằng tự động hóa: **22,297 giây**.
+
+Các ảnh bằng chứng được sao sang `report/img`:
+
+- `1181_deploy_dry_run.png`
+- `1181_deploy.png`
+- `1181_verify_save.png`
+- `1181_d2_r1_before_recreate.png`
+- `1181_d2_r1_after_recreate.png`
+- `1181_d2_deploy_verify.png`
+
+Log/text tương ứng nằm trong `docs/deploy/` và `docs/D2/`.
+
+## 12. Thư mục báo cáo
+
+Báo cáo LaTeX nằm trong `report/`. Để build khi máy có TeX Live:
+
+```bash
+cd report
+pdflatex main.tex
+```
+
+Phiên môi trường hiện tại chưa có `pdflatex`; ảnh và số liệu thực đã được
+đưa vào report và cần build PDF trên máy có LaTeX.
+
+## 13. Thứ tự nộp
+
+Trước nộp:
+
+1. Chạy `docker compose down`, sau đó làm lại từ mục 6.
+2. Chạy backup, deploy, verify `--save`.
+3. Chạy ba lệnh đầu-cuối.
+4. Xóa `__pycache__`.
+5. Kiểm tra không có mật khẩu trong file.
+6. Nén project theo quy định đề bài.
